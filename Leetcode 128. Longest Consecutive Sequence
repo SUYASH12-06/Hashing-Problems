@@ -1,0 +1,16 @@
+int longestConsecutive(vector<int>& nums) {
+        unordered_set<int> s(nums.begin(), nums.end());   //to store array in set for lookup
+        int longest=0;
+        for(int ele: s){
+            if(s.find(ele-1)==s.end()){     // it means ele is first element of sequence
+               int length=0;
+               while(s.find(ele+length)!=s.end()){    //if it is present in set
+                    length++;
+               }
+               longest=max(length, longest);
+            }
+            
+        }
+
+        return longest;
+    }
